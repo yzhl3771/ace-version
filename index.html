@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>ACE 公告与版本</title>
+<style>body{font:16px/1.7 system-ui;margin:0;padding:28px;max-width:820px}
+pre{background:#f5f5f5;padding:12px;border-radius:8px;white-space:pre-wrap}
+code{background:#eee;padding:1px 4px;border-radius:4px}</style>
+<h1>ACE 公告与版本配置</h1>
+<p>本页只是给人看的说明页；程序直接读取
+<a href="./version.json">version.json</a>。</p>
+<h2>当前配置</h2><pre id="v">加载中…</pre>
+<h2>字段</h2>
+<ul>
+<li><code>schema</code>：固定 1，程序据此拒绝非法配置</li>
+<li><code>latest_version</code>：与程序内置版本严格字符串相等才放行，否则提示「版本过低」并退出码 12</li>
+<li><code>announcement</code>：纯文本公告，程序原样打印，不解析 HTML、不执行命令</li>
+</ul>
+<script>
+fetch('./version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  document.getElementById('v').textContent = JSON.stringify(j,null,2);
+}).catch(()=>{document.getElementById('v').textContent='读取失败';});
+</script>
